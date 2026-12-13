@@ -650,7 +650,16 @@ export function SiteNavbarClient({
             <div className="mobile-nav-bottom">
               {mobileBottomLinks
                 .filter((item) => (session ? true : item.href !== "/api/auth/logout"))
-                .map((item) => (
+                .map((item) => item.icon === "logout" ? (
+                <AuthLink
+                  className="mobile-nav-bottom-link"
+                  href={item.href}
+                  key={item.label}
+                >
+                  <span className="material-symbols-outlined" aria-hidden="true">{item.icon}</span>
+                  <span>{item.label}</span>
+                </AuthLink>
+              ) : (
                 <Link
                   className="mobile-nav-bottom-link"
                   href={item.href}
